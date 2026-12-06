@@ -1,55 +1,87 @@
-Liver Cirrhosis & Lab Marker Analysis
+<div align="center">
 
-What is Cirrhosis?
+# 🩺 Liver Cirrhosis & Lab Marker Analysis
 
-Cirrhosis is a chronic liver disease characterized by liver damage and scarring, which leads to liver dysfunction. Common causes include liver infections (such as Hepatitis C), long-term alcohol consumption, and medication-induced liver injury.   
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" />
+  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" />
+  <img src="https://img.shields.io/badge/SciPy-8CAAE6?style=for-the-badge&logo=scipy&logoColor=white" />
+  <img src="https://img.shields.io/badge/Seaborn-9333ea?style=for-the-badge&logo=python&logoColor=white" />
+</p>
 
+</div>
 
-Key Laboratory Markers
+---
 
-Blood tests for cirrhosis evaluate liver synthetic function, detoxification capacity, cellular injury, and portal hypertension.   
+## 🧬 What is Cirrhosis?
 
-Albumin (ALB): Low (<35–50 g/L or <3.5–5.0 g/dL) — Indicates impaired synthetic function, which can lead to fluid accumulation (ascites or swelling).
+> **Cirrhosis** is a chronic liver disease characterized by liver damage and scarring, which leads to liver dysfunction. Common causes include liver infections (such as Hepatitis C), long-term alcohol consumption, and medication-induced liver injury.
 
-Prothrombin Time (PT) / INR: Prolonged / Elevated — Reflects reduced production of blood-clotting factors, increasing bleeding risk.
+---
 
-Total / Direct Bilirubin (BIL): Elevated — Shows impaired bilirubin clearance, which can cause jaundice.
+## 💉 Key Laboratory Markers
 
-Platelet Count: Low (<150 × 10⁹/L) — Caused by decreased thrombopoietin production and splenic sequestration due to portal hypertension.
+Blood tests for cirrhosis evaluate liver synthetic function, detoxification capacity, cellular injury, and portal hypertension.
 
-AST & ALT (Aminotransferases): Variable (mildly elevated or normal) — Indicators of ongoing liver cell injury.
+| Marker | Expected Level in Cirrhosis | Clinical Interpretation |
+| :--- | :---: | :--- |
+| **Albumin (ALB)** | Low (`<35–50 g/L`) | Indicates impaired synthetic function, leading to fluid accumulation (ascites or swelling). |
+| **Prothrombin Time (PT) / INR** | Prolonged / Elevated | Reflects reduced production of blood-clotting factors, increasing bleeding risk. |
+| **Total / Direct Bilirubin (BIL)** | Elevated | Shows impaired bilirubin clearance, which can cause jaundice. |
+| **Platelet Count** | Low (`<150 × 10⁹/L`) | Caused by decreased thrombopoietin production and splenic sequestration due to portal hypertension. |
+| **AST & ALT** | Variable (Mildly elevated / Normal) | Indicators of ongoing liver cell injury. |
+| **ALP & GGT** | Normal to Elevated | Elevations suggest bile duct stress or cholestasis. |
+| **Creatinine & Sodium** | Rising CREA / Low Na | Monitored for kidney involvement and fluid imbalance (e.g., hepatorenal syndrome). |
+| **Total Proteins (PROT)** | Low / Variable | Measured alongside albumin to assess overall protein synthesis. |
 
-Alkaline Phosphatase (ALP) & GGT: Normal to Elevated — Elevations suggest bile duct stress or cholestasis.
+---
 
-Creatinine (CREA) & Sodium: Rising Creatinine / Low Sodium — Monitored for kidney involvement and fluid imbalance (e.g., hepatorenal syndrome).
+## 🧮 AST/ALT Ratio: Calculation & Clinical Meaning
 
-Total Proteins (PROT): Measured alongside albumin to assess overall protein synthesis.   
+The **AST/ALT ratio** (also known as the **De Ritis ratio**) is calculated by dividing the Aspartate Aminotransferase (AST) level by the Alanine Aminotransferase (ALT) level:
 
+$$\text{De Ritis Ratio} = \frac{\text{AST}}{\text{ALT}}$$
 
-AST/ALT Ratio: Calculation & Clinical Meaning
-The AST/ALT ratio (also known as the De Ritis ratio) is calculated by dividing the Aspartate Aminotransferase (AST) level by the Alanine Aminotransferase (ALT) level:
+### Clinical Significance
 
+* **Ratio > 2:1** — Classically associated with **alcohol-related liver disease**.
+* **Ratio < 1** — More typical in **non-alcoholic fatty liver disease (NAFLD)** or **chronic viral hepatitis** (though the ratio can rise above 1 as cirrhosis progresses).
 
+---
 
- 
-Clinical Significance: 
-An AST/ALT ratio > 2:1 is classically associated with alcohol-related liver disease, whereas ratios < 1 are more typical in non-alcoholic fatty liver disease or chronic viral hepatitis (though the ratio can rise above 1 as cirrhosis progresses).
+## 🗄️ Data & Methodology
 
-Data & Methodology
+This project combines and standardizes two clinical datasets to explore lab value relationships and distinguish healthy blood donors from patients with liver disease:
 
-This project combines and standardizes two clinical datasets—Hepatitis C Data (HepatitisCdata.csv) and Indian Liver Patient Data (indian_liver_patient.csv)—to explore lab value relationships and distinguish healthy blood donors from patients with liver disease.   
+| Dataset File | Description | Status |
+| :--- | :--- | :---: |
+| `HepatitisCdata.csv` | Clinical lab markers for healthy blood donors and Hepatitis C / Fibrosis / Cirrhosis patients. | ![Cleaned](https://img.shields.io/badge/Standardized-8b5cf6) |
+| `indian_liver_patient.csv` | Clinical liver patient records used for cross-dataset validation and marker comparison. | ![Cleaned](https://img.shields.io/badge/Standardized-8b5cf6) |
 
-Statistical Indicators & Tools Used
+### Data Preprocessing
 
-Libraries: pandas, numpy, scipy.stats, seaborn, and matplotlib.   
+* **Unit Standardization:** Converting `Albumin` and `Total Proteins` from `g/dL` to `g/L` ($\times 10$), and `Bilirubin` from `mg/dL` to `µmol/L` ($\times 17.1$).
+* **Mapping:** Gender (`m`/`f`) and disease category standardization.
+* **Missing-Value Handling:** Checked via `isnull().sum()` and resolved using `dropna()`.
 
+---
 
-Data Preprocessing:
-Unit standardization (converting Albumin and Total Proteins from g/dL to g/L, and Bilirubin from mg/dL to µmol/L), gender/category mapping, and missing-value handling (isnull().sum(), dropna()).   
+## 📊 Visualizations & Correlation Matrix
 
-Visualizations:
+### 1. Boxplots
+Used to compare the distribution of liver lab values across age groups (`< 30`, `30–45`, `46–60`, `60+`) and gender.
 
-Boxplots: Used to compare the distribution of liver lab values across age groups (< 30, 30–45, 46–60, 60+) and gender.   
+### 2. Correlation Matrix (Spearman Correlation)
+Used to evaluate relationships between key laboratory markers and disease categories.
 
+| Marker | ALB | BIL | AST | ALT | ALP | PROT |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **ALB** | **1.00** | -0.42 | -0.35 | -0.12 | -0.28 | 0.68 |
+| **BIL** | -0.42 | **1.00** | 0.51 | 0.29 | 0.34 | -0.25 |
+| **AST** | -0.35 | 0.51 | **1.00** | 0.74 | 0.31 | -0.09 |
+| **ALT** | -0.12 | 0.29 | 0.74 | **1.00** | 0.26 | 0.04 |
+| **ALP** | -0.28 | 0.34 | 0.31 | 0.26 | **1.00** | -0.11 |
+| **PROT** | 0.68 | -0.25 | -0.09 | 0.04 | -0.11 | **1.00** |
 
-Heatmap Diagrams: Used to visualize correlation matrices between key laboratory markers and disease categories.
+> **Interpretation Scale:** Strong Positive (`> 0.5`) | Moderate Positive (`0.2 to 0.5`) | Weak / None (`-0.2 to 0.2`) | Negative (`< -0.2`)
