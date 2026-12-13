@@ -85,3 +85,41 @@ Used to evaluate relationships between key laboratory markers and disease catego
 | **PROT** | 0.68 | -0.25 | -0.09 | 0.04 | -0.11 | **1.00** |
 
 > **Interpretation Scale:** Strong Positive (`> 0.5`) | Moderate Positive (`0.2 to 0.5`) | Weak / None (`-0.2 to 0.2`) | Negative (`< -0.2`)
+
+
+
+## Two datasets from Kaggle
+
+Using two datasets from ***Kaggle*** (https://www.kaggle.com/) :
+
+**Hepatitis C Prediction Dataset**
+
+https://www.kaggle.com/datasets/fedesoriano/hepatitis-c-dataset
+
+
+and
+
+
+**Indian Liver Patient Records** 
+
+https://www.kaggle.com/datasets/uciml/indian-liver-patient-records
+
+
+## References and Literature
+
+Primary Academic Literature and Medical Textbooks
+* **Shargel, L., & Yu, A. B. C.** *Applied Biopharmaceutics & Pharmacokinetics* (7th Ed.) — Reference for physiological clearance, hepatic metabolism, and pharmacokinetic principles.
+* **Bulgarian Medical Textbooks (Internal Medicine & Hepatology):** Academic literature on liver pathology, diagnostic interpretation of hepatic enzymes (AST, ALT, ALP), bilirubin metabolism, and chronic liver diseases (Hepatitis & Cirrhosis).
+
+---
+
+Python Documentation \& Visualization Guides
+* **Pandas Development Team:** *Pandas Documentation — Data Manipulation, Cleaning & Standardization.* Available at: [https://pandas.pydata.org/docs/](https://pandas.pydata.org/docs/)
+* **NumPy Developers:** *NumPy Reference Guide & Mathematical Functions.* Available at: [https://numpy.org/doc/](https://numpy.org/doc/)
+* **Matplotlib Development Team:** *Matplotlib Documentation & Histogram Visualization Guides (`matplotlib.pyplot.hist`).* Available at: [https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.hist.html](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.hist.html)
+* **Pandas Visualization Guide (Histograms & Distributions):** *Chart Visualization — Histograms (`DataFrame.plot.hist`).* Available at: [https://pandas.pydata.org/docs/user_guide/visualization.html#histograms](https://pandas.pydata.org/docs/user_guide/visualization.html#histograms)
+
+---
+Online Medical Courses \& Educational Resources
+* **Udemy Medical Courses:** Specialized video lectures and clinical case studies on Hepatology, Liver Cirrhosis, and Viral Hepatitis pathophysiology and lab diagnostics.
+* **Jupyter Notebook Documentation:** Markdown and LaTeX formatting guides for scientific data analysis and reporting.
